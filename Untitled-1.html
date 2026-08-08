@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartMail AI - AI Email Assistant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:70px;
+    background:#ffffff;
+    border-bottom:1px solid #e5e9f2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:21px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#635bff,#8b5cf6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:22px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.search-box{
+    width:280px;
+    background:#f4f6fa;
+    border:1px solid #e4e8ef;
+    padding:10px 15px;
+    border-radius:10px;
+}
+
+.search-box input{
+    width:100%;
+    border:0;
+    outline:none;
+    background:transparent;
+    font-size:14px;
+}
+
+.profile{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#635bff;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+/* ================= LAYOUT ================= */
+
+.container{
+    display:flex;
+    min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+    width:230px;
+    background:white;
+    border-right:1px solid #e5e9f2;
+    padding:22px 14px;
+}
+
+.sidebar-title{
+    font-size:11px;
+    color:#929aaa;
+    font-weight:700;
+    padding:10px 12px;
+    text-transform:uppercase;
+}
+
+.nav-item{
+    padding:12px 14px;
+    border-radius:9px;
+    margin-bottom:5px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    color:#5c6575;
+    font-size:14px;
+}
+
+.nav-item:hover,
+.nav-item.active{
+    background:#efefff;
+    color:#635bff;
+    font-weight:600;
+}
+
+.badge{
+    background:#635bff;
+    color:#fff;
+    padding:2px 7px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.main{
+    flex:1;
+    padding:28px;
+    overflow:hidden;
+}
+
+/* ================= DASHBOARD ================= */
+
+.page-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.page-title h1{
+    font-size:27px;
+}
+
+.page-title p{
+    color:#7d8798;
+    margin-top:5px;
+    font-size:14px;
+}
+
+.new-email-btn{
+    background:#635bff;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid #e6eaf1;
+    border-radius:14px;
+    padding:19px;
+}
+
+.stat-card .icon{
+    font-size:24px;
+}
+
+.stat-card h2{
+    margin-top:12px;
+    font-size:27px;
+}
+
+.stat-card p{
+    color:#8a93a3;
+    font-size:13px;
+    margin-top:3px;
+}
+
+/* ================= EMAIL AREA ================= */
+
+.email-layout{
+    display:grid;
+    grid-template-columns:380px 1fr;
+    gap:18px;
+    min-height:550px;
+}
+
+.email-list,
+.email-detail{
+    background:white;
+    border:1px solid #e5e9f2;
+    border-radius:14px;
+}
+
+.email-list-header{
+    padding:17px;
+    border-bottom:1px solid #e8ebf1;
+    display:flex;
+    justify-content:space-between;
+    font-weight:700;
+}
+
+.email-card{
+    padding:17px;
+    border-bottom:1px solid #edf0f5;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.email-card:hover,
+.email-card.selected{
+    background:#f7f7ff;
+}
+
+.email-card-top{
+    display:flex;
+    justify-content:space-between;
+}
+
+.sender{
+    font-weight:700;
+    font-size:14px;
+}
+
+.email-time{
+    font-size:11px;
+    color:#929aaa;
+}
+
+.subject{
+    font-weight:600;
+    margin-top:8px;
+    font-size:14px;
+}
+
+.preview{
+    color:#8992a1;
+    font-size:12px;
+    margin-top:6px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.priority-dot{
+    width:8px;
+    height:8px;
+    display:inline-block;
+    border-radius:50%;
+    margin-right:5px;
+}
+
+.high{
+    background:#ef4444;
+}
+
+.medium{
+    background:#f59e0b;
+}
+
+.low{
+    background:#22c55e;
+}
+
+/* ================= DETAIL ================= */
+
+.email-detail{
+    padding:25px;
+    overflow:auto;
+}
+
+.detail-header{
+    border-bottom:1px solid #edf0f5;
+    padding-bottom:20px;
+}
+
+.detail-header h2{
+    font-size:21px;
+    margin-bottom:9px;
+}
+
+.from{
+    color:#818b9b;
+    font-size:13px;
+}
+
+.ai-tags{
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.tag{
+    padding:6px 10px;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.tag.high-tag{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.tag.medium-tag{
+    background:#fef3c7;
+    color:#d97706;
+}
+
+.tag.low-tag{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.tag.blue{
+    background:#e0e7ff;
+    color:#4f46e5;
+}
+
+.tag.purple{
+    background:#f3e8ff;
+    color:#9333ea;
+}
+
+.section{
+    margin-top:22px;
+}
+
+.section-title{
+    font-weight:800;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.summary{
+    background:#f8f9fc;
+    border-radius:10px;
+    padding:15px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.summary ul{
+    padding-left:20px;
+}
+
+.task{
+    display:flex;
+    gap:10px;
+    padding:10px;
+    background:#f8f9fc;
+    border-radius:8px;
+    margin-bottom:7px;
+    font-size:13px;
+}
+
+.deadline{
+    padding:14px;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:10px;
+    color:#c2410c;
+}
+
+.security{
+    padding:14px;
+    border-radius:10px;
+}
+
+.security.safe{
+    background:#ecfdf5;
+    border:1px solid #bbf7d0;
+    color:#15803d;
+}
+
+.security.danger{
+    background:#fef2f2;
+    border:1px solid #fecaca;
+    color:#dc2626;
+}
+
+.reply-box{
+    border:1px solid #e4e8ef;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:9px;
+}
+
+.reply-label{
+    font-size:11px;
+    color:#7c8494;
+    font-weight:bold;
+    text-transform:uppercase;
+    margin-bottom:7px;
+}
+
+.reply-text{
+    font-size:13px;
+    line-height:1.5;
+}
+
+.reply-buttons{
+    margin-top:9px;
+    display:flex;
+    gap:7px;
+}
+
+.reply-btn{
+    border:0;
+    background:#635bff;
+    color:white;
+    padding:7px 10px;
+    border-radius:6px;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.copy-btn{
+    border:1px solid #ddd;
+    background:white;
+    color:#555;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    align-items:center;
+    justify-content:center;
+    z-index:200;
+}
+
+.modal-content{
+    width:650px;
+    max-width:90%;
+    background:white;
+    border-radius:15px;
+    padding:25px;
+}
+
+.modal-content h2{
+    margin-bottom:18px;
+}
+
+.input-group{
+    margin-bottom:14px;
+}
+
+.input-group label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    border:1px solid #dfe4ec;
+    padding:11px;
+    border-radius:8px;
+    outline:none;
+}
+
+.input-group textarea{
+    height:180px;
+    resize:vertical;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}
+
+.cancel-btn{
+    border:1px solid #ddd;
+    background:white;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.analyze-btn{
+    background:#635bff;
+    color:white;
+    border:0;
+    padding:10px 17px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .sidebar{
+        width:190px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .email-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    header{
+        padding:0 14px;
+    }
+
+    .search-box{
+        display:none;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        padding:15px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .page-title{
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .page-title h1{
+        font-size:21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">✉</div>
+        <span>SmartMail <span style="color:#635bff;">AI</span></span>
+    </div>
+
+    <div class="header-right">
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search emails..."
+                onkeyup="searchEmails()"
+            >
+        </div>
+
+        <div>🔔</div>
+
+        <div class="profile">IA</div>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-title">Mail</div>
+
+    <div class="nav-item active" onclick="showSection('inbox')">
+        📥 Inbox
+        <span class="badge" id="inboxCount">5</span>
+    </div>
+
+    <div class="nav-item" onclick="filterPriority('high')">
+        ⭐ Important
+    </div>
+
+    <div class="nav-item" onclick="showTasks()">
+        ✅ Tasks
+    </div>
+
+    <div class="nav-item" onclick="showSecurity()">
+        🛡️ Security
+    </div>
+
+    <div class="sidebar-title">Tools</div>
+
+    <div class="nav-item">
+        📊 Analytics
+    </div>
+
+    <div class="nav-item" onclick="openModal()">
+        ✨ Analyze Email
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <div class="page-title">
+
+        <div>
+            <h1>Good morning 👋</h1>
+            <p>Your AI-powered email command center</p>
+        </div>
+
+        <button class="new-email-btn" onclick="openModal()">
+            + Analyze Email
+        </button>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="icon">📧</div>
+            <h2 id="totalEmails">5</h2>
+            <p>Total Emails</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🚨</div>
+            <h2 id="highEmails">2</h2>
+            <p>High Priority</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">✅</div>
+            <h2 id="taskCount">4</h2>
+            <p>Pending Tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🛡️</div>
+            <h2 id="securityCount">1</h2>
+            <p>Security Alerts</p>
+        </div>
+
+    </div>
+
+
+    <!-- EMAILS -->
+
+    <div class="email-layout">
+
+        <div class="email-list">
+
+            <div class="email-list-header">
+                <span>Inbox</span>
+                <span style="color:#8b93a2;font-size:12px;">AI Analyzed</span>
+            </div>
+
+            <div id="emailList"></div>
+
+        </div>
+
+
+        <div class="email-detail" id="emailDetail">
+
+            <div style="text-align:center;padding:120px 20px;color:#8b93a2;">
+                <div style="font-size:50px;">🤖</div>
+                <h3 style="margin-top:15px;color:#4d5665;">
+                    Select an email
+                </h3>
+                <p style="margin-top:6px;">
+                    AI insights will appear here.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal" id="emailModal">
+
+    <div class="modal-content">
+
+        <h2>🤖 Analyze New Email</h2>
+
+        <div class="input-group">
+
+            <label>Sender</label>
+
+            <input
+                id="newSender"
+                placeholder="example@gmail.com"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Email Subject</label>
+
+            <input
+                id="newSubject"
+                placeholder="Enter email subject"
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Email Content</label>
+
+            <textarea
+                id="newBody"
+                placeholder="Paste your email here..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel-btn"
+                onclick="closeModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="analyze-btn"
+                onclick="analyzeNewEmail()"
+            >
+                ✨ Analyze with AI
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   SAMPLE EMAIL DATABASE
+===================================================== */
+
+let emails = [
+
+{
+    id:1,
+    sender:"Dr. Sharma",
+    email:"professor@college.edu",
+    subject:"Final Project Submission Deadline",
+    body:`Dear Students,
+
+This is a reminder that the final project submission deadline has been moved to August 15, 2026.
+
+Please upload your project report, source code and presentation slides to the college portal before 11:59 PM.
+
+Late submissions may not be accepted.
+
+Regards,
+Dr. Sharma`,
+    time:"10:30 AM",
+    priority:"high",
+    category:"Education",
+    summary:[
+        "Final project deadline is August 15, 2026.",
+        "Students must submit report, source code and presentation.",
+        "Submission must be completed before 11:59 PM."
+    ],
+    tasks:[
+        "Submit project report",
+        "Upload source code",
+        "Upload presentation slides"
+    ],
+    deadline:"August 15, 2026 • 11:59 PM",
+    security:"safe",
+    sentiment:"Neutral",
+    replies:[
+        "Thank you for the reminder. I will make sure to submit the complete project before the deadline.",
+        "Thanks, I’ll submit the project before August 15.",
+        "Thank you for the update. I’ll ensure everything is uploaded on time."
+    ]
+},
+
+{
+    id:2,
+    sender:"HR Team",
+    email:"hr@techcompany.com",
+    subject:"Interview Scheduled - Tomorrow",
+    body:`Hello,
+
+Congratulations! You have been shortlisted for the next round of the Software Developer interview.
+
+Your interview is scheduled for tomorrow at 10:00 AM.
+
+Please keep your resume and identification documents ready.
+
+Regards,
+HR Team`,
+    time:"9:42 AM",
+    priority:"high",
+    category:"Career",
+    summary:[
+        "You have been shortlisted for a Software Developer interview.",
+        "Interview is scheduled for tomorrow at 10:00 AM.",
+        "Resume and identification documents are required."
+    ],
+    tasks:[
+        "Prepare resume",
+        "Keep identification documents ready",
+        "Attend interview tomorrow at 10 AM"
+    ],
+    deadline:"Tomorrow • 10:00 AM",
+    security:"safe",
+    sentiment:"Positive",
+    replies:[
+        "Thank you for the opportunity. I confirm my availability for the interview tomorrow at 10:00 AM.",
+        "Thank you. I’ll be available tomorrow at 10 AM.",
+        "Thank you for the update. I’m looking forward to the interview."
+    ]
+},
+
+{
+    id:3,
+    sender:"Netflix",
+    email:"news@netflix.com",
+    subject:"New shows you might like",
+    body:`Check out the latest movies and shows available this week.
+
+Explore our newest recommendations and discover something you might enjoy watching.`,
+    time:"Yesterday",
+    priority:"low",
+    category:"Promotion",
+    summary:[
+        "Netflix is recommending new movies and shows.",
+        "The email contains promotional content."
+    ],
+    tasks:[],
+    deadline:null,
+    security:"safe",
+    sentiment:"Positive",
+    replies:[
+        "Thanks for the recommendations.",
+        "Thanks!",
+        "Appreciate the suggestions."
+    ]
+},
+
+{
+    id:4,
+    sender:"Customer Support",
+    email:"support@service.com",
+    subject:"Complaint Regarding Your Recent Order",
+    body:`Hello,
+
+We received your complaint regarding the recent order.
+
+We apologize for the inconvenience caused. Please provide your order number so that our support team can investigate the issue and provide a resolution.
+
+Regards,
+Customer Support`,
+    time:"Yesterday",
+    priority:"medium",
+    category:"Support",
+    summary:[
+        "Customer support received a complaint.",
+        "They apologize for the inconvenience.",
+        "They need the order number to investigate."
+    ],
+    tasks:[
+        "Provide order number to customer support"
+    ],
+    deadline:null,
+    security:"safe",
+    sentiment:"Negative",
+    replies:[
+        "Thank you for your response. My order number is available upon request. Please investigate the issue and let me know the resolution.",
+        "Sure, I’ll provide the order number.",
+        "Thank you for looking into this. I’ll send the order details shortly."
+    ]
+},
+
+{
+    id:5,
+    sender:"Security Alert",
+    email:"security-alert@unknown.com",
+    subject:"URGENT: Verify Your Bank Account",
+    body:`URGENT!
+
+Your bank account will be permanently suspended unless you verify your account immediately.
+
+Click the link below and enter your password, OTP and card details.
+
+Verify your account now to avoid suspension.`,
+    time:"Yesterday",
+    priority:"high",
+    category:"Security",
+    summary:[
+        "The sender claims the bank account will be suspended.",
+        "The email asks for password, OTP and card details.",
+        "It creates urgency and requests sensitive information."
+    ],
+    tasks:[],
+    deadline:null,
+    security:"danger",
+    sentiment:"Negative",
+    replies:[
+        "I will not provide sensitive information through email. I will contact my bank through its official website.",
+        "I will verify this request through the bank's official channels.",
+        "For security reasons, I will not click the provided link."
+    ]
+}
+
+];
+
+
+/* =====================================================
+   RENDER EMAIL LIST
+===================================================== */
+
+function renderEmails(list = emails){
+
+    const container = document.getElementById("emailList");
+
+    container.innerHTML = "";
+
+    list.forEach((email,index)=>{
+
+        const div = document.createElement("div");
+
+        div.className = "email-card";
+
+        div.onclick = () => selectEmail(email.id);
+
+        div.innerHTML = `
+
+            <div class="email-card-top">
+
+                <div class="sender">
+
+                    <span class="priority-dot ${email.priority}"></span>
+
+                    ${email.sender}
+
+                </div>
+
+                <div class="email-time">
+                    ${email.time}
+                </div>
+
+            </div>
+
+            <div class="subject">
+                ${email.subject}
+            </div>
+
+            <div class="preview">
+                ${email.body.replace(/\n/g," ").substring(0,90)}...
+            </div>
+
+        `;
+
+        container.appendChild(div);
+
+    });
+
+    updateStats();
+}
+
+
+/* =====================================================
+   SELECT EMAIL
+===================================================== */
+
+function selectEmail(id){
+
+    const email = emails.find(e => e.id === id);
+
+    if(!email) return;
+
+    const detail = document.getElementById("emailDetail");
+
+    let summaryHTML = email.summary
+        .map(x=>`<li>${x}</li>`)
+        .join("");
+
+    let tasksHTML = email.tasks.length
+        ? email.tasks.map(x=>`
+            <div class="task">
+                <input type="checkbox">
+                <span>${x}</span>
+            </div>
+        `).join("")
+        : `<div style="color:#8992a1;font-size:13px;">No tasks detected.</div>`;
+
+    let securityHTML = email.security === "danger"
+        ? `
+        <div class="security danger">
+            <strong>⚠️ HIGH SECURITY RISK</strong>
+            <p style="margin-top:6px;">
+            This email may be a phishing attempt.
+            It requests sensitive information and creates urgency.
+            </p>
+        </div>
+        `
+        :
+        `
+        <div class="security safe">
+            <strong>🛡️ No Major Threat Detected</strong>
+            <p style="margin-top:6px;">
+            No obvious phishing indicators were detected.
+            </p>
+        </div>
+        `;
+
+    let repliesHTML = email.replies.map((reply,index)=>{
+
+        let style = ["Professional","Concise","Friendly"][index];
+
+        return `
+        <div class="reply-box">
+
+            <div class="reply-label">
+                ${style}
+            </div>
+
+            <div class="reply-text" id="reply-${email.id}-${index}">
+                ${reply}
+            </div>
+
+            <div class="reply-buttons">
+
+                <button
+                    class="reply-btn"
+                    onclick="copyReply('${reply.replace(/'/g,"\\'")}')"
+                >
+                    📋 Copy
+                </button>
+
+                <button
+                    class="reply-btn copy-btn"
+                    onclick="useReply(${email.id},${index})"
+                >
+                    Use Reply
+                </button>
+
+            </div>
+
+        </div>
+        `;
+
+    }).join("");
+
+    let priorityClass = email.priority === "high"
+        ? "high-tag"
+        : email.priority === "medium"
+        ? "medium-tag"
+        : "low-tag";
+
+    detail.innerHTML = `
+
+        <div class="detail-header">
+
+            <h2>${email.subject}</h2>
+
+            <div class="from">
+                From: <strong>${email.sender}</strong>
+                &lt;${email.email}&gt;
+            </div>
+
+            <div class="ai-tags">
+
+                <span class="tag ${priorityClass}">
+                    ${email.priority.toUpperCase()} PRIORITY
+                </span>
+
+                <span class="tag blue">
+                    📁 ${email.category}
+                </span>
+
+                <span class="tag purple">
+                    😊 ${email.sentiment}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <div class="section-title">
+                📝 AI SUMMARY
+            </div>
+
+            <div class="summary">
+
+                <ul>
+                    ${summaryHTML}
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <div class="section-title">
+                ✅ ACTIONABLE TASKS
+            </div>
+
+            ${tasksHTML}
+
+        </div>
+
+
+        ${email.deadline ? `
+
+        <div class="section">
+
+            <div class="section-title">
+                ⏰ DEADLINE
+            </div>
+
+            <div class="deadline">
+                📅 <strong>${email.deadline}</strong>
+            </div>
+
+        </div>
+
+        ` : ""}
+
+
+        <div class="section">
+
+            <div class="section-title">
+                🛡️ SECURITY ANALYSIS
+            </div>
+
+            ${securityHTML}
+
+        </div>
+
+
+        <div class="section">
+
+            <div class="section-title">
+                💬 AI SMART REPLIES
+            </div>
+
+            ${repliesHTML}
+
+        </div>
+
+
+        <div class="section">
+
+            <div class="section-title">
+                📄 ORIGINAL EMAIL
+            </div>
+
+            <div class="summary" style="white-space:pre-line;">
+                ${email.body}
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+   UPDATE STATS
+===================================================== */
+
+function updateStats(){
+
+    document.getElementById("totalEmails").innerText = emails.length;
+
+    document.getElementById("inboxCount").innerText = emails.length;
+
+    document.getElementById("highEmails").innerText =
+        emails.filter(e=>e.priority==="high").length;
+
+    document.getElementById("taskCount").innerText =
+        emails.reduce((total,e)=>total+e.tasks.length,0);
+
+    document.getElementById("securityCount").innerText =
+        emails.filter(e=>e.security==="danger").length;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchEmails(){
+
+    const query =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const result = emails.filter(email =>
+
+        email.sender.toLowerCase().includes(query) ||
+
+        email.subject.toLowerCase().includes(query) ||
+
+        email.body.toLowerCase().includes(query)
+
+    );
+
+    renderEmails(result);
+}
+
+
+/* =====================================================
+   PRIORITY FILTER
+===================================================== */
+
+function filterPriority(priority){
+
+    const result = emails.filter(e=>e.priority===priority);
+
+    renderEmails(result);
+
+}
+
+
+/* =====================================================
+   TASK VIEW
+===================================================== */
+
+function showTasks(){
+
+    const result = emails.filter(e=>e.tasks.length>0);
+
+    renderEmails(result);
+
+}
+
+
+/* =====================================================
+   SECURITY VIEW
+===================================================== */
+
+function showSecurity(){
+
+    const result = emails.filter(e=>e.security==="danger");
+
+    renderEmails(result);
+
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+function showSection(section){
+
+    renderEmails(emails);
+
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function openModal(){
+
+    document.getElementById("emailModal").style.display="flex";
+
+}
+
+function closeModal(){
+
+    document.getElementById("emailModal").style.display="none";
+
+}
+
+
+/* =====================================================
+   AI ANALYSIS ENGINE
+===================================================== */
+
+function analyzeNewEmail(){
+
+    const sender =
+        document.getElementById("newSender").value.trim();
+
+    const subject =
+        document.getElementById("newSubject").value.trim();
+
+    const body =
+        document.getElementById("newBody").value.trim();
+
+    if(!sender || !subject || !body){
+
+        alert("Please fill all fields.");
+
+        return;
+
+    }
+
+
+    const text =
+        (subject+" "+body).toLowerCase();
+
+
+    /* PRIORITY */
+
+    let priority = "low";
+
+    const highWords = [
+        "urgent",
+        "immediately",
+        "deadline",
+        "tomorrow",
+        "interview",
+        "payment",
+        "final",
+        "important",
+        "suspended",
+        "expire",
+        "emergency"
+    ];
+
+    const mediumWords = [
+        "please",
+        "request",
+        "meeting",
+        "submit",
+        "reply",
+        "update"
+    ];
+
+
+    if(highWords.some(word=>text.includes(word))){
+
+        priority="high";
+
+    }
+    else if(mediumWords.some(word=>text.includes(word))){
+
+        priority="medium";
+
+    }
+
+
+    /* CATEGORY */
+
+    let category="Personal";
+
+    if(text.includes("interview") ||
+       text.includes("job") ||
+       text.includes("career")){
+
+        category="Career";
+
+    }
+    else if(text.includes("project") ||
+            text.includes("college") ||
+            text.includes("assignment") ||
+            text.includes("exam")){
+
+        category="Education";
+
+    }
+    else if(text.includes("payment") ||
+            text.includes("bank") ||
+            text.includes("invoice")){
+
+        category="Finance";
+
+    }
+    else if(text.includes("meeting") ||
+            text.includes("office") ||
+            text.includes("work")){
+
+        category="Work";
+
+    }
+    else if(text.includes("offer") ||
+            text.includes("discount") ||
+            text.includes("sale")){
+
+        category="Promotion";
+
+    }
+
+
+    /* SECURITY */
+
+    const phishingWords = [
+        "otp",
+        "password",
+        "verify your account",
+        "click the link",
+        "card details",
+        "bank account",
+        "suspended",
+        "urgent"
+    ];
+
+    const suspicious =
+        phishingWords.filter(word=>text.includes(word));
+
+
+    const security =
+        suspicious.length >= 2
+        ? "danger"
+        : "safe";
+
+
+    /* SENTIMENT */
+
+    let sentiment="Neutral";
+
+    const negativeWords=[
+        "complaint",
+        "angry",
+        "problem",
+        "issue",
+        "failed",
+        "error",
+        "refund",
+        "disappointed"
+    ];
+
+    const positiveWords=[
+        "congratulations",
+        "thank",
+        "great",
+        "success",
+        "selected",
+        "welcome"
+    ];
+
+    if(negativeWords.some(word=>text.includes(word))){
+
+        sentiment="Negative";
+
+    }
+    else if(positiveWords.some(word=>text.includes(word))){
+
+        sentiment="Positive";
+
+    }
+
+
+    /* TASK EXTRACTION */
+
+    let tasks=[];
+
+    const taskSentences =
+        body.split(/[.!?\n]/)
+        .filter(sentence => {
+
+            const s=sentence.toLowerCase();
+
+            return (
+                s.includes("submit") ||
+                s.includes("send") ||
+                s.includes("upload") ||
+                s.includes("prepare") ||
+                s.includes("provide") ||
+                s.includes("complete") ||
+                s.includes("attend") ||
+                s.includes("reply")
+            );
+
+        });
+
+    taskSentences.forEach(sentence=>{
+
+        const clean=sentence.trim();
+
+        if(clean.length>5){
+            tasks.push(clean);
+        }
+
+    });
+
+
+    /* DEADLINE */
+
+    let deadline=null;
+
+    const datePattern =
+        body.match(
+            /(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(,\s*\d{4})?/i
+        );
+
+    const timePattern =
+        body.match(/\d{1,2}:\d{2}\s*(AM|PM)/i);
+
+    if(datePattern){
+
+        deadline =
+            datePattern[0] +
+            (timePattern ? " • "+timePattern[0] : "");
+
+    }
+    else if(text.includes("tomorrow")){
+
+        deadline =
+            "Tomorrow" +
+            (timePattern ? " • "+timePattern[0] : "");
+
+    }
+
+
+    /* SUMMARY */
+
+    const sentences =
+        body.split(/[.!?\n]/)
+        .map(x=>x.trim())
+        .filter(x=>x.length>15);
+
+    let summary=sentences.slice(0,3);
+
+    if(summary.length===0){
+
+        summary=[
+            "AI analyzed the provided email.",
+            "No additional summary information was detected."
+        ];
+
+    }
+
+
+    /* REPLIES */
+
+    const replies=[
+
+        `Thank you for your email regarding "${subject}". I will review this and take the necessary action.`,
+
+        `Thanks for the update. I’ll take care of this.`,
+
+        `Thank you for letting me know. I’ll get back to you shortly.`
+
+    ];
+
+
+    const newEmail={
+
+        id:Date.now(),
+
+        sender:sender.split("@")[0],
+
+        email:sender,
+
+        subject:subject,
+
+        body:body,
+
+        time:"Just now",
+
+        priority:priority,
+
+        category:category,
+
+        summary:summary,
+
+        tasks:tasks,
+
+        deadline:deadline,
+
+        security:security,
+
+        sentiment:sentiment,
+
+        replies:replies
+
+    };
+
+
+    emails.unshift(newEmail);
+
+    closeModal();
+
+    renderEmails();
+
+    selectEmail(newEmail.id);
+
+
+    /* CLEAR FORM */
+
+    document.getElementById("newSender").value="";
+    document.getElementById("newSubject").value="";
+    document.getElementById("newBody").value="";
+
+}
+
+
+/* =====================================================
+   COPY REPLY
+===================================================== */
+
+function copyReply(text){
+
+    navigator.clipboard.writeText(text);
+
+    alert("Reply copied to clipboard!");
+
+}
+
+
+/* =====================================================
+   USE REPLY
+===================================================== */
+
+function useReply(id,index){
+
+    const email=emails.find(e=>e.id===id);
+
+    if(!email) return;
+
+    const text=email.replies[index];
+
+    navigator.clipboard.writeText(text);
+
+    alert("Reply copied! You can paste it into your email.");
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+renderEmails();
+
+selectEmail(1);
+
+</script>
+
+</body>
+</html>
